@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Parts Showcase</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #0d0d0d;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    header {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      background: linear-gradient(270deg, #0f0c29, #302b63, #24243e);
+      background-size: 600% 600%;
+      animation: gradientShift 12s ease infinite;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      margin-top: 1rem;
+      color: #ddd;
+      animation: fadeInUp 2s ease;
+    }
+
+    header .cta-btn {
+      margin-top: 2rem;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #ff0080, #7928ca);
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    header .cta-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #ff0080;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Product Grid */
+    .products {
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: 0.4s ease;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 0 25px rgba(0,255,200,0.6);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .card img:hover {
+      transform: scale(1.1);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+      background: #111;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>PC Master Gear</h1>
+    <p>Explore the Future of Gaming Hardware</p>
+    <button class="cta-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'});">Explore Parts</button>
+  </header>
+
+  <section id="products" class="products">
+    <div class="card">
+      <img src="https://imgs.search.brave.com/KPr5nfh6Fx67Df_7mcS-UGaD-AK-2RC5Wx1wQJdHIq8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/bW9zLmNtcy5mdXR1/cmVjZG4ubmV0L0tC/Wkx3V3h0aG12d3BZ/NXBHQnFBbk4uanBn" alt="RTX 5090">
+      <h3>NVIDIA GeForce RTX 5090</h3>
+      <p>Next-gen performance with groundbreaking speed and ray tracing for ultimate gaming.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://imgs.search.brave.com/MjQfnLkVfPUEIR3v1VRq2tb_8JlNDTOhRZpmvhNKXPE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cGNndWlkZS5jb20v/d3AtY29udGVudC91/cGxvYWRzLzIwMjQv/MDMvNzkwMC1YVC1k/ZXNpZ24tMS0xMDI0/eDU3Ni5qcGc" alt="RX 7900">
+      <h3>AMD Radeon RX 7900</h3>
+      <p>High-end GPU delivering smooth 4K gaming with impressive efficiency.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://imgs.search.brave.com/H9FyuXXdwS3T1Kay1m5z8VkAGxviD4GfIYea24rHGzc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLmVi/YXlpbWcuY29tL2lt/YWdlcy9nL1p2Y0FB/T1N3b1g1bX5OVE0v/cy1sNTAwLmpwZw" alt="Intel i9 13900K">
+      <h3>Intel Core i9-13900K</h3>
+      <p>Powerful processor designed for extreme performance and multitasking.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://imgs.search.brave.com/H7yQnMiMjHFZ46QnJad36AuCO0IlxYqVb0ADZukdgU4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9kMXEz/enc5N2VueHpxMi5j/bG91ZGZyb250Lm5l/dC9pbWFnZXMvUnl6/ZW4tOS03OTAweC53/aWR0aC01NDAuZm9y/bWF0LXdlYnAud2Vi/cA" alt="Ryzen 9 7950X">
+      <h3>AMD Ryzen 9 7950X</h3>
+      <p>Elite-level CPU with multi-core dominance for gaming and productivity.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://img.icons8.com/color/256/keyboard.png" alt="Mechanical Keyboard">
+      <h3>Mechanical RGB Keyboard</h3>
+      <p>Responsive switches & customizable RGB lighting for a perfect gaming setup.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://img.icons8.com/color/256/mouse.png" alt="Gaming Mouse">
+      <h3>Wireless Gaming Mouse</h3>
+      <p>Precision tracking and ultra-low latency for fast-paced gaming.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://imgs.search.brave.com/i5rFy9ddM0-FYlZdHBz22gzvX2C7eoLajPBsKVEH8UM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLmRl/bGwuY29tL2lzL2lt/YWdlL0RlbGxDb250/ZW50L2NvbnRlbnQv/ZGFtL3NzMi9wcm9k/dWN0LWltYWdlcy9w/YWdlL2FsaWVud2Fy/ZS9sYXB0b3BzL2F3/LTE2LWFyZWE1MS1h/YTE2MjUwLWdhbWlu/Zy1sYXB0b3AtcmVh/ci1sZi10cmFja3Bh/ZC1vbi1kZXNrdG9w/LXYyLnBzZD9mbXQ9/anBnJndpZD02NDAm/aGVpPTM2MA" alt="Alienware X17">
+      <h3>Alienware X17</h3>
+      <p>Premium gaming laptop with futuristic design and unbeatable speed.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://imgs.search.brave.com/hZszkoPOZ5elKcKBU8hofx3bGKhL7cbvAipFTyf7TOI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/Y25ldC5jb20vYS9p/bWcvcmVzaXplLzFi/NDc1NGQ1ZTQwNGI4/NTBiOGVhMDAxMWUw/NWIyZTA5ZmE2MmUx/MTIvaHViLzIwMjQv/MDIvMDUvNmNhNjQ3/NzMtODVjYy00Mzdk/LThiNDEtZWI0ZGM2/MzZjNmYwL2FzdXMt/cm9nLXplcGh5cnVz/LWcxNC0yMDI0LTU0/MjMuanBnP2F1dG89/d2VicCZmaXQ9Y3Jv/cCZoZWlnaHQ9MzYy/JndpZHRoPTY0NA" alt="ROG Zephyrus">
+      <h3>ASUS ROG Zephyrus</h3>
+      <p>Sleek gaming laptop with ultra-performance and portability combined.</p>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>&copy; 2025 PC Master Gear | Built with ❤️ for Tech Lovers By Karan Sapalia❤️❤️
